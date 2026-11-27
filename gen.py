@@ -171,8 +171,8 @@ ALSO = [
     (15, "Australia-Fiji treaties enter into force [C]"),
     (16, "US + Qatar to help Venezuela clear bank arrears [R]"),
     (17, "Schaeffler sells 6.5% stake in Indian unit, $330m [C]"),
-    (18, "QBE Insurance premiums up 9% in nine months [C]"),
-    (19, "Savasleyka base hit; 5 aircraft damaged (3 MiG-31 + 2 Su-34) [C]"),
+    (18, "Two Italians killed in Iranian strike in Kuwait [R]"),
+    (19, "Savasleyka base hit; 5 aircraft damaged (3 MiG-31 + 2 Su-34) [CL] · 25 Nov"),
     (20, "Case 4000: judge urges drop of Netanyahu bribery charge [CL] · 25 Nov"),
     (21, "18 wounded in Kryvyi Rih strike [C]"),
     (22, "FCC approves SpaceX Starmind: 1M orbital modules [CL] · 25 Nov"),
@@ -181,16 +181,16 @@ ALSO = [
     (25, "Mamdani to miss Saturday parade after leg surgery [R]"),
     (26, "Brent $93.8 (+0.9% Thu); WTI $83.32 [C]"),
     (27, "Nvidia halts AI-server shipments to 4 nations [R]"),
-    (28, "Bitcoin funds hit record $4.94bn [CL] · 25 Nov"),
+    (28, "US Bitcoin funds record $4.94bn Nov outflows [CL] · 25 Nov"),
     (29, "Copernicus: longest stretch above 2°C warming [C]"),
     (30, "Kenya court halts US-backed Ebola facility [C]"),
     (31, "Kushner calls Putin a 'significant figure' [R]"),
     (32, "Romania charges Simion [C]"),
     (33, "Spain heads to snap election on Sunday [C]"),
-    (34, "UKMTO: blast near tanker off Dubai, crew safe [C]"),
+    (34, "UKMTO 222-26: blast 50 nm west of Dubai [CL] · 25 Nov"),
     (35, "UKMTO: tanker hit 18 nm east of Khasab [CL] · 25 Nov"),
     (36, "Houthi claim strike on Ras Tanura refinery [CL] · 25 Nov"),
-    (37, "Saudi defences down 2 missiles aimed at Riyadh [CL] · 25 Nov"),
+    (37, "Saudi defences down 2 missiles aimed at Riyadh [CL]"),
 ]
 
 DATECHECK = [
@@ -217,7 +217,7 @@ PINS = [
     (3, 6.1, 46.2, -14, 8, "3 Geneva — Gukesh Game 3"),
     (4, 34.5, 31.5, 0, 0, "4 Gaza — Hamas official killed"),
     (5, 30.5, 50.5, 0, 0, "5 Kyiv — mall strike"),
-    (6, 56.2, 26.2, 0, 0, "6 Khasab — tanker mine claim"),
+    (6, 56.2, 26.2, 6, 2, "6 Khasab — tanker mine claim"),
     (7, 106.8, -6.6, 0, 0, "7 Bogor — mine flood"),
     (8, 44.4, 33.3, 0, -5, "8 Baghdad — factions crackdown"),
     (9, -0.1, 51.5, 0, 0, "9 London — migration 77,000"),
@@ -226,7 +226,7 @@ PINS = [
     (12, 125.8, 39.0, 0, 0, "12 Pyongyang — Kim plant tour"),
     (13, -77.0, 38.9, 0, 6, "13 Washington — GDP probe"),
     (16, -66.9, 10.5, 0, 0, "16 Caracas — Venezuela arrears"),
-    (18, 151.2, -33.9, 0, 0, "18 Sydney — QBE premiums"),
+    (18, 48.0, 29.4, 8, -6, "18 Kuwait — Italians killed"),
     (30, 36.8, -1.3, 0, 0, "30 Nairobi — Kenya Ebola ruling"),
     (33, -3.7, 40.4, -10, 8, "33 Madrid — Spain election"),
     (37, 46.7, 24.6, 0, 0, "37 Riyadh — missiles downed"),
@@ -733,7 +733,7 @@ def render():
         assert yy <= y + ch - 12, f"card {card['num']} text overflows"
 
     # ---- map: dotted/tan continents + numbered pins + legend
-    my, mh = 712, 116
+    my, mh = 712, 110
     mx, mw = 8, 660
     d.rectangle([mx, my, mx + mw, my + mh], outline=NAVY, width=1)
     d.rectangle([mx + 1, my + 1, mx + mw - 1, my + mh - 1], fill=SEA)
@@ -807,7 +807,7 @@ def render():
         d.text((xx, yy), lab, font=fl2, fill=INK)
 
     # ---- ALSO: 24 items, 4 columns x 6 rows, wrap max 2 lines
-    ay = 834
+    ay = 828
     d.text((8, ay), "ALSO IN THE NEWS", font=F(SANS_B, 11), fill=NAVY)
     d.line([(8, ay + 14), (W - 8, ay + 14)], fill=NAVY, width=1)
     acol_w = (W - 16) // 4
@@ -823,16 +823,23 @@ def render():
     assert also_bottom <= 960, f"ALSO overflows: bottom {also_bottom}"
 
     # ---- DATE CHECK (red border box) + HOW SURE box
-    dy, dh = 962, 44
+    # 3 columns x 3 rows: header + 4 rows did not fit dh=44 (row 4 fell
+    # outside the box onto the footer). Box is now dh=54 starting at 956,
+    # after the map (712..822) and ALSO (828..952) were each shifted up.
+    dy, dh = 956, 54
+    assert also_bottom <= dy - 2, f"ALSO bottom {also_bottom} collides with DATE CHECK {dy}"
     d.rectangle([8, dy, 640, dy + dh], outline=RED, width=2)
     d.text((14, dy + 3), "DATE CHECK — LEFT OUT ON PURPOSE (NOT 26 NOV)",
            font=F(SANS_B, 9), fill=RED)
     fd2 = F(SANS, 8)
     for i, item in enumerate(DATECHECK):
-        col_i, row_i = divmod(i, 4)
-        x = 14 + col_i * 315
-        y = dy + 17 + row_i * 12
-        assert tw(d, item, fd2) <= 310, f"DATE CHECK too wide: {item!r}"
+        col_i, row_i = divmod(i, 3)
+        x = 14 + col_i * 207
+        y = dy + 15 + row_i * 11
+        assert tw(d, "• " + item, fd2) <= 205, f"DATE CHECK too wide: {item!r}"
+        bb = d.textbbox((x, y), "• " + item, font=fd2)
+        assert bb[0] >= 11 and bb[1] >= dy + 3 and bb[2] <= 637 and bb[3] <= dy + dh - 3, \
+            f"DATE CHECK row {i} bbox {bb} escapes box (8,{dy},640,{dy + dh})"
         d.text((x, y), "• " + item, font=fd2, fill=INK)
     d.rectangle([648, dy, W - 8, dy + dh], outline=NAVY, width=1)
     d.text((654, dy + 3), "HOW SURE ARE WE?", font=F(SANS_B, 9), fill=NAVY)
@@ -840,13 +847,15 @@ def render():
     for i, (k, v) in enumerate(HOWSURE):
         col_i, row_i = divmod(i, 2)
         x = 654 + col_i * 180
-        y = dy + 17 + row_i * 12
+        y = dy + 15 + row_i * 11
         d.text((x, y), f"{k} = {v}", font=fh2, fill=INK)
 
-    # ---- footer
-    d.text((8, 1011), "Sources: Reuters · AP · AFP · ONS · FIDE · KCNA · Press Information Bureau · UKMTO. All stories 26 Nov 2026 unless noted.",
+    # ---- footer (below the DATE CHECK / HOW SURE boxes, inside 1024px)
+    footer_y = 1013
+    assert footer_y >= dy + dh + 2, "footer collides with DATE CHECK box"
+    d.text((8, footer_y), "Sources: Reuters · AP · AFP · ONS · FIDE · KCNA · Press Information Bureau · UKMTO. All stories 26 Nov 2026 unless noted.",
            font=F(SANS, 8), fill=GRAY)
-    d.text((W - 8 - tw(d, "37 STORIES · 8 REGIONS", F(SANS_B, 8)), 1011),
+    d.text((W - 8 - tw(d, "37 STORIES · 8 REGIONS", F(SANS_B, 8)), footer_y),
            "37 STORIES · 8 REGIONS", font=F(SANS_B, 8), fill=NAVY)
     return img, pin_xy
 
@@ -883,7 +892,7 @@ def check_content():
     # pin checks: on land + pairwise separation
     for num, lon, lat, _dx, _dy, _lab in PINS:
         assert on_land(lon, lat), f"pin {num} not on land: ({lon}, {lat})"
-    lon0, lon1, lat0, lat1, mw, mh = -170, 190, 75, -55, 660, 116
+    lon0, lon1, lat0, lat1, mw, mh = -170, 190, 75, -55, 660, 110
     pts = []
     for num, lon, lat, ndx, ndy, _lab in PINS:
         px = 8 + 1 + (lon - lon0) / (lon1 - lon0) * (mw - 2) + ndx
@@ -895,6 +904,11 @@ def check_content():
             n2, x2, y2 = pts[j]
             dist = math.hypot(x1 - x2, y1 - y2)
             assert dist >= 12, f"pins {n1} and {n2} too close: {dist:.1f}px"
+    # one pin per story: no duplicate pin numbers or legend labels
+    pin_nums = [n for n, _lo, _la, _dx, _dy, _lab in PINS]
+    assert len(pin_nums) == len(set(pin_nums)), "duplicate pin number"
+    pin_labs = [lab for _n, _lo, _la, _dx, _dy, lab in PINS]
+    assert len(pin_labs) == len(set(pin_labs)), "duplicate legend label"
     # title is the biggest text on the page
     assert TITLE_PX > STRIP_NUM_PX > 15, "title must be largest text"
 
