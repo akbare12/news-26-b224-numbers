@@ -1,8 +1,8 @@
 # THE WORLD IN ONE DAY — Thursday 26 November 2026
 
-[![news-image-20261126](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126)
-[![rank](https://make.fun/badge/akbare12/news-26-b224-numbers/rank.svg)](https://make.fun/bounty/news-image-20261126)
-[![reward](https://make.fun/badge/akbare12/news-26-b224-numbers/reward.svg)](https://make.fun/bounty/news-image-20261126)
+[![make.fun · news-image-20261126](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126)
+[![rank](https://make.fun/badge/news-image-20261126/akbare12/news-26-b224-numbers/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard)
+[![reward](https://make.fun/badge/news-image-20261126/akbare12/news-26-b224-numbers/reward.svg)](https://make.fun/bounty/news-image-20261126)
 
 A one-page newspaper front page summing up world news on **Thursday 26 November 2026** — 37 stories across 8 regions, in the style of a classic broadsheet: a giant serif date title, six big numbers, a region bar, a "THE DAY IN UTC" strip, three equal heroes, ten illustrated cards, a dotted world map with numbered pins, an ALSO column, a red-bordered DATE CHECK box, and a HOW SURE legend.
 
